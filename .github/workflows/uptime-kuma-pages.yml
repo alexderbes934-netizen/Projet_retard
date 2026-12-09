@@ -28,6 +28,39 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+      - name: Show Uptime Kuma monitors in the run summary
+        run: |
+          python3 - <<'PY' >> "$GITHUB_STEP_SUMMARY"
+          import json
+          import string
+          from pathlib import Path
+
+          def cell(value):
+              text = " ".join(str(value).split())
+              return "".join(f"&#{ord(char)};" if char in string.punctuation else char for char in text)
+
+          print("## État des sondes Uptime Kuma\n")
+          path = Path("06-uptime-kuma/site/data/latest.json")
+          if not path.is_file():
+              print("En attente du premier export de la VM.")
+              raise SystemExit(0)
+
+          snapshot = json.loads(path.read_text(encoding="utf-8"))
+          print(f"Dernière collecte (UTC) · {cell(snapshot['updated_at'])}\n")
+          print(f"**{snapshot['up']} en ligne · {snapshot['down']} hors ligne · {snapshot['monitor_count']} sondes**\n")
+          if not snapshot["monitors"]:
+              print("Aucune sonde dans le dernier export.")
+              raise SystemExit(0)
+
+          print("| Sonde | Type | État | Temps de réponse |")
+          print("| --- | --- | --- | ---: |")
+          labels = {"UP": "🟢 En ligne", "DOWN": "🔴 Hors ligne"}
+          for monitor in snapshot["monitors"]:
+              latency = monitor.get("response_time_ms")
+              response = f"{latency:g} ms" if isinstance(latency, (int, float)) else "—"
+              status = labels.get(monitor.get("status"), "⚪ Inconnu")
+              print(f"| {cell(monitor['name'])} | {cell(monitor.get('type') or '—')} | {status} | {response} |")
+          PY
       - name: Configure Pages
         uses: actions/configure-pages@v5
       - name: Upload dashboard
