@@ -45,6 +45,12 @@ Chaque dossier contient un guide dédié. Lisez-le entièrement avant d'exécute
 
 La structure initiale et les guides de démarrage sont en place. Les configurations exactes doivent être ajoutées après vérification des fichiers réellement utilisés dans la VM, afin de ne pas publier de paramètres inexacts ou sensibles.
 
+## Tableau de bord Uptime Kuma
+
+Le tableau de bord public des sondes, états, historiques et temps de réponse sera disponible via [GitHub Pages](https://alexderbes934-netizen.github.io/Projet_retard/) après activation de Pages dans Settings → Pages → Source : GitHub Actions.
+
+Les fichiers du tableau et son export automatique sont dans [06-uptime-kuma](06-uptime-kuma/).
+
 ## Licence
 
 Aucune licence n'est définie pour le moment. Ajoutez un fichier de licence si vous souhaitez autoriser explicitement la réutilisation du contenu.
