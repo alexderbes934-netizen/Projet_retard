@@ -1,56 +1,33 @@
-# Debian 13 Homelab
+# Prévision des retards des bus à Aix–Marseille
 
-Documentation d'un laboratoire informatique personnel basé sur **Debian 13**, virtualisé avec **Hyper-V**.
+**Projet data science Yboost · phase de cadrage**
 
-> Ce dépôt rassemble les procédures d'installation, de configuration, de validation et de dépannage des services du laboratoire. Les exemples doivent être adaptés à l'adressage IP et à l'environnement local avant utilisation.
+Peut-on estimer le retard d’un bus avant son arrivée à un arrêt ? Le projet vise à mesurer ce que les horaires, l’historique de ponctualité et les informations de circulation disponibles au moment de la prévision apportent par rapport à une estimation simple.
 
-## Architecture du dépôt
+## Périmètre et mesure du retard
 
-| Dossier | Contenu |
-|---|---|
-| [01-dhcp-kea](01-dhcp-kea/) | Serveur DHCP IPv4 avec Kea |
-| [02-dns](02-dns/) | Service DNS et enregistrements |
-| [03-nginx](03-nginx/) | Serveur Web Nginx |
-| [04-vsftpd](04-vsftpd/) | Serveur FTP sécurisé par TLS |
-| [05-zerotier](05-zerotier/) | Accès réseau distant avec ZeroTier |
-| [06-uptime-kuma](06-uptime-kuma/) | Supervision et disponibilité des services |
-| [database](database/) | Base de données MariaDB |
+- **Périmètre envisagé** — quelques lignes de bus du réseau Aix–Marseille, en priorité pendant les heures de pointe en semaine. Les lignes et la période seront fixées après vérification des données disponibles.
+- **Unité d’observation** — le passage d’un bus à un arrêt sur une course donnée.
+- **Cible principale** — l’écart en minutes entre l’arrivée observée et l’arrivée prévue. Si un bus prévu à 10 h 52 arrive à 10 h 55, son retard est de trois minutes.
+- **Indicateur complémentaire** — la part des passages qui dépassent trois minutes de retard.
 
-## Environnement
+## Démarche prévue
 
-- Système invité : Debian GNU/Linux 13
-- Hyperviseur : Microsoft Hyper-V
-- Interface réseau observée dans la VM : `ens18`
-- Services travaillés : Kea DHCP, DNS, Nginx, vsftpd avec TLS, ZeroTier, Uptime Kuma et MariaDB
-- Docker a également été utilisé dans l'environnement.
+1. **Collecter** les horaires et vérifier qu’un historique horodaté des passages observés existe pour les mêmes lignes.
+2. **Explorer** la couverture des données et la distribution des retards par ligne, arrêt et heure.
+3. **Comparer** une prévision de référence fondée sur les retards historiques à un modèle qui intègre d’autres informations disponibles avant l’arrivée.
+4. **Évaluer** sur une période plus récente que celle utilisée pour entraîner le modèle, en mesurant l’erreur en minutes par ligne et par créneau.
 
-## Objectifs
+Le dépôt contient le cadrage, le calendrier et la documentation technique. Les données de transport, le code d’analyse et les résultats du modèle sont à produire.
 
-- Documenter les installations et configurations.
-- Conserver des exemples reproductibles.
-- Décrire les contrôles de fonctionnement et les commandes de diagnostic.
-- Centraliser les procédures de maintenance.
+## Structure du dépôt
 
-## Sécurité
+| Emplacement | Contenu |
+| --- | --- |
+| [Organisation](Organisation/) | Brainstorming et calendrier des huit séances, lisibles sur GitHub |
+| [Données](data/) | Sources envisagées, données attendues et contrôles de qualité |
+| [Protocole d’analyse](docs/protocole-analyse.md) | Méthode de comparaison et critères d’évaluation |
+| [Infrastructure](infrastructure/) | Guides Debian, réseau et base de données MariaDB |
+| [Supervision Uptime Kuma](06-uptime-kuma/) | Collecte et publication des métriques techniques du laboratoire |
 
-**Ne publiez jamais** de mots de passe, clés privées, certificats privés, jetons d'accès, fichiers `.env`, sauvegardes de bases de données contenant des données réelles ou configurations contenant des secrets.
-
-Les fichiers de ce dépôt sont des exemples de documentation. Remplacez les valeurs fictives (adresses IP, domaines, interfaces, mots de passe) par les valeurs de votre environnement uniquement sur votre machine.
-
-## Utilisation
-
-Chaque dossier contient un guide dédié. Lisez-le entièrement avant d'exécuter les commandes. Vérifiez les noms d'interfaces, les adresses IP, les versions des paquets et les chemins de configuration de votre installation.
-
-## État de la documentation
-
-La structure initiale et les guides de démarrage sont en place. Les configurations exactes doivent être ajoutées après vérification des fichiers réellement utilisés dans la VM, afin de ne pas publier de paramètres inexacts ou sensibles.
-
-## Tableau de bord Uptime Kuma
-
-Le tableau de bord public des sondes, états, historiques et temps de réponse sera disponible via [GitHub Pages](https://alexderbes934-netizen.github.io/Projet_retard/) après activation de Pages dans Settings → Pages → Source : GitHub Actions.
-
-Les fichiers du tableau et son export automatique sont dans [06-uptime-kuma](06-uptime-kuma/).
-
-## Licence
-
-Aucune licence n'est définie pour le moment. Ajoutez un fichier de licence si vous souhaitez autoriser explicitement la réutilisation du contenu.
+Le tableau de bord Uptime Kuma présente l’état des services du laboratoire. Les mesures de ponctualité des bus seront traitées séparément. [Ouvrir le tableau de bord de supervision](https://alexderbes934-netizen.github.io/Projet_retard/)
