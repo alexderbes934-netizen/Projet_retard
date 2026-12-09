@@ -26,11 +26,3 @@ host example.test
 ```
 
 Remplacez `example.test` par le domaine de votre laboratoire.
-
-## À compléter
-
-- Logiciel DNS réellement utilisé (Bind9, dnsmasq, autre).
-- Nom de domaine interne.
-- Fichiers de zones et de configuration expurgés de toute donnée sensible.
-- Enregistrements directs et inverses.
-- Tests avec `dig`.
