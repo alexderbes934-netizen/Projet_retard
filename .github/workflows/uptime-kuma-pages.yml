@@ -4,8 +4,8 @@ on:
   push:
     branches: [main]
     paths:
-      - "06-uptime-kuma/site/**"
-      - "06-uptime-kuma/data/**"
+      - "uptime-kuma/site/**"
+      - "uptime-kuma/data/**"
       - ".github/workflows/uptime-kuma-pages.yml"
   workflow_dispatch:
 
@@ -40,7 +40,7 @@ jobs:
               return "".join(f"&#{ord(char)};" if char in string.punctuation else char for char in text)
 
           print("## État des sondes Uptime Kuma\n")
-          path = Path("06-uptime-kuma/site/data/latest.json")
+          path = Path("uptime-kuma/site/data/latest.json")
           if not path.is_file():
               print("En attente du premier export de la VM.")
               raise SystemExit(0)
@@ -67,7 +67,7 @@ jobs:
         id: upload
         uses: actions/upload-pages-artifact@v3
         with:
-          path: ./06-uptime-kuma/site
+          path: ./uptime-kuma/site
           name: github-pages-${{ github.run_attempt }}
       - name: Wait for the Pages artifact
         env:

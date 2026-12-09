@@ -24,7 +24,7 @@ Dans le dépôt GitHub : **Settings → Pages → Build and deployment → Sourc
 apt update
 apt install -y git python3
 git clone https://github.com/alexderbes934-netizen/Projet_retard.git /opt/Projet_retard
-cd /opt/Projet_retard/06-uptime-kuma
+cd /opt/Projet_retard/uptime-kuma
 cp .env.example .env
 nano .env
 chmod 600 .env
@@ -39,7 +39,7 @@ Configure une clé SSH dédiée ou un jeton GitHub limité à ce dépôt avec le
 cd /opt/Projet_retard
 git pull
 git push
-cd /opt/Projet_retard/06-uptime-kuma
+cd /opt/Projet_retard/uptime-kuma
 python3 export_metrics.py
 ```
 Après un test manuel réussi :
@@ -54,3 +54,21 @@ Journaux : `journalctl -u uptime-kuma-export.service -n 50 --no-pager`.
 
 ## Confidentialité et limites
 Les URL, adresses IP, noms d'hôtes et identifiants des moniteurs ne sont pas exportés. Les noms et types de sondes, états et temps de réponse sont publics. Le site GitHub Pages est public : ne donne pas de noms confidentiels à tes sondes. La collecte est toutes les 5 minutes, donc ce n'est pas un flux temps réel seconde par seconde. L'historique JSON conserve au maximum 7 jours à raison d'une collecte toutes les 5 minutes.
+
+## Mettre à jour une installation existante après le renommage du dossier
+
+Si le service est déjà installé sur Debian, arrêter le minuteur et le service, puis copier la configuration locale vers le nouveau dossier après avoir synchronisé le dépôt. Exécuter les commandes en tant que compte qui possède le dépôt et dispose de l’accès GitHub.
+
+```bash
+sudo systemctl stop uptime-kuma-export.timer uptime-kuma-export.service
+cd /opt/Projet_retard
+git pull --ff-only
+if [ -f 06-uptime-kuma/.env ] && [ ! -f uptime-kuma/.env ]; then
+  sudo install -m 600 06-uptime-kuma/.env uptime-kuma/.env
+fi
+sudo install -m 644 uptime-kuma/uptime-kuma-export.service /etc/systemd/system/
+sudo systemctl daemon-reload
+sudo systemctl start uptime-kuma-export.service
+```
+
+Si `git pull --ff-only` signale des commits locaux, résoudre cet écart avant de poursuivre. Une fois l’export testé, redémarrer le minuteur avec `sudo systemctl enable --now uptime-kuma-export.timer`.

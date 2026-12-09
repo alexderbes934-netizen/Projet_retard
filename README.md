@@ -28,6 +28,6 @@ Le dépôt contient le cadrage, le calendrier et la documentation technique. Les
 | [Données](data/) | Sources envisagées, données attendues et contrôles de qualité |
 | [Protocole d’analyse](docs/protocole-analyse.md) | Méthode de comparaison et critères d’évaluation |
 | [Infrastructure](infrastructure/) | Guides Debian, réseau et base de données MariaDB |
-| [Supervision Uptime Kuma](06-uptime-kuma/) | Collecte et publication des métriques techniques du laboratoire |
+| [Supervision Uptime Kuma](uptime-kuma/) | Collecte et publication des métriques techniques du laboratoire |
 
 Le tableau de bord Uptime Kuma présente l’état des services du laboratoire. Les mesures de ponctualité des bus seront traitées séparément. [Ouvrir le tableau de bord de supervision](https://alexderbes934-netizen.github.io/Projet_retard/)

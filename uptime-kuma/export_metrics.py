@@ -110,9 +110,9 @@ def main():
     write_json(SITE_DATA / "history.json", history)
 
     subprocess.run(["git", "-C", str(REPO), "add",
-        "06-uptime-kuma/data/latest.json", "06-uptime-kuma/data/history.json",
-        "06-uptime-kuma/data/history.csv", "06-uptime-kuma/site/data/latest.json",
-        "06-uptime-kuma/site/data/history.json"], check=True)
+        "uptime-kuma/data/latest.json", "uptime-kuma/data/history.json",
+        "uptime-kuma/data/history.csv", "uptime-kuma/site/data/latest.json",
+        "uptime-kuma/site/data/history.json"], check=True)
     if subprocess.run(["git", "-C", str(REPO), "diff", "--cached", "--quiet"]).returncode == 0:
         print(f"Aucun changement à publier ({len(monitors)} sondes).")
         return 0

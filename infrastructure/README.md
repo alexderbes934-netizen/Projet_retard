@@ -13,7 +13,7 @@ Documentation d'un laboratoire informatique personnel basé sur **Debian 13**, v
 | [03-nginx](03-nginx/) | Serveur Web Nginx |
 | [04-vsftpd](04-vsftpd/) | Serveur FTP sécurisé par TLS |
 | [05-zerotier](05-zerotier/) | Accès réseau distant avec ZeroTier |
-| [06-uptime-kuma](../06-uptime-kuma/) | Supervision et disponibilité des services |
+| [uptime-kuma](../uptime-kuma/) | Supervision et disponibilité des services |
 | [database](database/) | Base de données MariaDB |
 
 ## Environnement
@@ -49,7 +49,7 @@ La structure initiale et les guides de démarrage sont en place. Les configurati
 
 Le tableau de bord public des sondes, états, historiques et temps de réponse sera disponible via [GitHub Pages](https://alexderbes934-netizen.github.io/Projet_retard/) après activation de Pages dans Settings → Pages → Source : GitHub Actions.
 
-Les fichiers du tableau et son export automatique sont dans [06-uptime-kuma](../06-uptime-kuma/).
+Les fichiers du tableau et son export automatique sont dans [uptime-kuma](../uptime-kuma/).
 
 ## Licence
 
