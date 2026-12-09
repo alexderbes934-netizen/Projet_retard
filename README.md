@@ -14,7 +14,7 @@ Documentation d'un laboratoire informatique personnel basé sur **Debian 13**, v
 | [04-vsftpd](04-vsftpd/) | Serveur FTP sécurisé par TLS |
 | [05-zerotier](05-zerotier/) | Accès réseau distant avec ZeroTier |
 | [06-uptime-kuma](06-uptime-kuma/) | Supervision et disponibilité des services |
-| [07-mariadb](07-mariadb/) | Base de données MariaDB |
+| [database](database/) | Base de données MariaDB |
 
 ## Environnement
 
