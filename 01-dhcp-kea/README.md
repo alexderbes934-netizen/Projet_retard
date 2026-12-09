@@ -61,12 +61,3 @@ bootp
 ```
 
 Sur les versions récentes, le protocole peut aussi être nommé DHCP.
-
-## À compléter
-
-- Sous-réseau, masque et plage d'adresses réellement utilisés.
-- Routeur et serveurs DNS distribués.
-- Configuration Kea validée.
-- Méthode de démarrage et état systemd.
-- Résultat d'une capture DORA.
-- Particularités du commutateur virtuel Hyper-V.
