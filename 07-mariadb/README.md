@@ -35,10 +35,3 @@ Remplacez le mot de passe d'exemple par un secret robuste. N'enregistrez jamais 
 systemctl status mariadb
 mariadb -e "SHOW DATABASES;"
 ```
-
-## À compléter
-
-- Bases et tables réellement créées (schéma uniquement, sans données).
-- Utilisateurs et privilèges (sans mots de passe).
-- Paramètres de sauvegarde et restauration.
-- Configuration réseau, si l'accès distant est nécessaire.
