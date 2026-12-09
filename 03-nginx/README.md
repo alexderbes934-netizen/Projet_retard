@@ -28,11 +28,3 @@ ls -l /etc/nginx/sites-enabled/
 ```
 
 Avant de publier une configuration de site, retirez les noms internes, chemins privés et éventuels secrets.
-
-## À compléter
-
-- Fichier de site réellement utilisé.
-- Nom DNS et adresse d'accès.
-- Racine documentaire.
-- Configuration TLS/HTTPS, si activée.
-- Résultat des tests HTTP.
