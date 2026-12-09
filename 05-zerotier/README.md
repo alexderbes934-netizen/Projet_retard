@@ -19,11 +19,3 @@ zerotier-cli listnetworks
 ```
 
 L'adhésion à un réseau nécessite son identifiant. Ne publiez pas d'informations privées relatives à votre compte ou à votre réseau.
-
-## À compléter
-
-- Procédure d'installation réellement utilisée.
-- Identifiant du réseau masqué dans les exemples.
-- Validation de l'appareil dans la console ZeroTier.
-- Tests de connectivité et règles de pare-feu.
-- Schéma d'accès distant expurgé des informations privées.
