@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-09T14:37:40+00:00",
+  "generated_at": "2026-12-09T14:37:58+00:00",
   "series": {
     "cyber http": [
       {
@@ -11,6 +11,11 @@
         "timestamp": "2026-12-09T14:37:40+00:00",
         "status": "UP",
         "response_time_ms": 8.633
+      },
+      {
+        "timestamp": "2026-12-09T14:37:58+00:00",
+        "status": "UP",
+        "response_time_ms": 15.589
       }
     ],
     "cyber ping": [
@@ -23,6 +28,11 @@
         "timestamp": "2026-12-09T14:37:40+00:00",
         "status": "UP",
         "response_time_ms": 0.053
+      },
+      {
+        "timestamp": "2026-12-09T14:37:58+00:00",
+        "status": "UP",
+        "response_time_ms": 0.27
       }
     ],
     "cyber tcp": [
@@ -35,6 +45,11 @@
         "timestamp": "2026-12-09T14:37:40+00:00",
         "status": "UP",
         "response_time_ms": 0.0
+      },
+      {
+        "timestamp": "2026-12-09T14:37:58+00:00",
+        "status": "UP",
+        "response_time_ms": 1.0
       }
     ]
   }
