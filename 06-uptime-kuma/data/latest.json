@@ -1,0 +1,30 @@
+{
+  "updated_at": "2026-12-09T14:33:52+00:00",
+  "source": "Uptime Kuma Prometheus metrics",
+  "monitor_count": 3,
+  "up": 3,
+  "down": 0,
+  "monitors": [
+    {
+      "name": "cyber http",
+      "type": "real-browser",
+      "response_time_ms": 3.423,
+      "status_value": 1.0,
+      "status": "UP"
+    },
+    {
+      "name": "cyber ping",
+      "type": "ping",
+      "response_time_ms": 0.047,
+      "status_value": 1.0,
+      "status": "UP"
+    },
+    {
+      "name": "cyber tcp",
+      "type": "port",
+      "response_time_ms": 0.0,
+      "status_value": 1.0,
+      "status": "UP"
+    }
+  ]
+}

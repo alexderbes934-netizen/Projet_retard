@@ -1,0 +1,4 @@
+timestamp_utc,monitor_name,status,response_time_ms
+2026-12-09T14:33:52+00:00,cyber http,UP,3.423
+2026-12-09T14:33:52+00:00,cyber ping,UP,0.047
+2026-12-09T14:33:52+00:00,cyber tcp,UP,0.0

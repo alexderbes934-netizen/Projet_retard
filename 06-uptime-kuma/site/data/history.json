@@ -1,0 +1,26 @@
+{
+  "generated_at": "2026-12-09T14:33:52+00:00",
+  "series": {
+    "cyber http": [
+      {
+        "timestamp": "2026-12-09T14:33:52+00:00",
+        "status": "UP",
+        "response_time_ms": 3.423
+      }
+    ],
+    "cyber ping": [
+      {
+        "timestamp": "2026-12-09T14:33:52+00:00",
+        "status": "UP",
+        "response_time_ms": 0.047
+      }
+    ],
+    "cyber tcp": [
+      {
+        "timestamp": "2026-12-09T14:33:52+00:00",
+        "status": "UP",
+        "response_time_ms": 0.0
+      }
+    ]
+  }
+}
