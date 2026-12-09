@@ -36,3 +36,5 @@ jobs:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
+
+# A new workflow run creates a fresh Pages artifact; do not retry an old run's deploy job.
