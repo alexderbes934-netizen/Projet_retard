@@ -1,0 +1,10 @@
+[Unit]
+Description=Export Uptime Kuma metrics to GitHub
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=oneshot
+User=root
+WorkingDirectory=/opt/Projet_retard/06-uptime-kuma
+ExecStart=/usr/bin/python3 /opt/Projet_retard/06-uptime-kuma/export_metrics.py
