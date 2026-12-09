@@ -1,0 +1,33 @@
+# Secrets et variables d'environnement
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+id_rsa
+id_rsa.*
+id_ed25519
+id_ed25519.*
+
+# Sauvegardes et données locales
+*.sql
+*.sql.gz
+*.dump
+*.bak
+*.backup
+*.log
+*.swp
+*~
+
+# Système et éditeurs
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Dépendances et caches
+node_modules/
+__pycache__/
+*.py[cod]
