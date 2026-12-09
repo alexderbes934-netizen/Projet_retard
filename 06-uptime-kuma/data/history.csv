@@ -8,3 +8,6 @@ timestamp_utc,monitor_name,status,response_time_ms
 2026-12-09T14:37:58+00:00,cyber http,UP,15.589
 2026-12-09T14:37:58+00:00,cyber ping,UP,0.27
 2026-12-09T14:37:58+00:00,cyber tcp,UP,1.0
+2026-12-09T14:43:07+00:00,cyber http,UP,2.693
+2026-12-09T14:43:07+00:00,cyber ping,UP,0.043
+2026-12-09T14:43:07+00:00,cyber tcp,UP,0.0
